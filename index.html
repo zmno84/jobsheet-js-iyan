@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulau Seram - Maluku</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS untuk semua halaman */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #1a5f7a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: #57cc99;
+            margin-left: 5px;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #57cc99;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: #57cc99;
+            color: #1a5f7a;
+        }
+
+        .hamburger {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Halaman */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            color: #1a5f7a;
+            font-size: 36px;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: #57cc99;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .intro, .info-box, .feature-list {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .intro p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Image Slider */
+        .slider-section {
+            margin-top: 40px;
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .slider-btn {
+            background-color: #1a5f7a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            background-color: #57cc99;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #1a5f7a;
+        }
+
+        /* Halaman Tentang Seram */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .info-box h3 {
+            color: #1a5f7a;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-box h3 i {
+            margin-right: 10px;
+            color: #57cc99;
+        }
+
+        .info-box p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .feature-list ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li i {
+            color: #57cc99;
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        /* Halaman Profil */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .profile-header h1 {
+            color: #1a5f7a;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .profile-header p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .profile-details {
+            width: 100%;
+        }
+
+        .detail-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            color: #1a5f7a;
+            width: 150px;
+            font-size: 18px;
+        }
+
+        .detail-value {
+            flex: 1;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a5f7a;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            
+            .hero-content p {
+                font-size: 20px;
+            }
+            
+            h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: #1a5f7a;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .hero-content p {
+                font-size: 18px;
+            }
+            
+            .slide img {
+                height: 350px;
+            }
+            
+            .profile-section {
+                padding: 30px 20px;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 300px;
+                margin-bottom: 30px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            h2 {
+                font-size: 28px;
+            }
+            
+            .slide img {
+                height: 250px;
+            }
+            
+            .slider-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-island-tropical"></i>Pulau<span>Seram</span></a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-page="home-page">Beranda</a></li>
+                <li><a href="#about" class="nav-link" data-page="about-page">Tentang Seram</a></li>
+                <li><a href="#profile" class="nav-link" data-page="profile-page">Profil</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten utama halaman -->
+    <main id="main-content">
+        <!-- Halaman Beranda -->
+        <section id="home-page" class="page active">
+            <header class="hero">
+                <div class="hero-content">
+                    <h1>Selamat Datang di Pulau Seram</h1>
+                    <p>Pulau dengan keindahan alam yang memukau di Maluku, Indonesia</p>
+                </div>
+            </header>
+            
+            <div class="container">
+                <section class="intro">
+                    <h2>Keindahan Pulau Seram</h2>
+                    <p>Pulau Seram, yang terletak di provinsi Maluku, adalah pulau terbesar di kepulauan Maluku. Pulau ini dikenal dengan keindahan alamnya yang memukau, mulai dari pantai berpasir putih, hutan hujan tropis yang lebat, hingga gunung-gunung yang menjulang tinggi. Dengan luas sekitar 17.100 km², Pulau Seram menawarkan pengalaman wisata alam yang tak terlupakan bagi para pengunjungnya.</p>
+                    <p>Pulau ini juga dikenal sebagai "Nusa Ina" (Pulau Ibu) karena diyakini sebagai asal usul suku-suku di Maluku. Selain keindahan alamnya, Pulau Seram juga kaya akan budaya dan tradisi yang unik.</p>
+                </section>
+                
+                <!-- Image Slider -->
+                <section class="slider-section">
+                    <h2>Galeri Pulau Seram</h2>
+                    <div class="slider-container">
+                        <div class="slider">
+                            <div class="slide active">
+                                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Pantai Pasir Panjang di Pulau Seram">
+                                <div class="caption">Pantai Pasir Panjang - Pantai dengan pasir putih membentang sepanjang 2 km dan air laut berwarna biru kehijauan</div>
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Hutan Taman Nasional Manusela">
+                                <div class="caption">Hutan Taman Nasional Manusela - Hutan hujan tropis lebat dengan keanekaragaman hayati tinggi, rumah bagi burung endemik Seram</div>
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Gunung Binaiya di Pulau Seram">
+                                <div class="caption">Gunung Binaiya - Gunung tertinggi di Maluku dengan ketinggian 3.027 mdpl, dikelilingi hutan montane yang masih alami</div>
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Terumbu Karang Teluk Sawai">
+                                <div class="caption">Terumbu Karang Teluk Sawai - Ekosistem bawah laut yang kaya dengan berbagai jenis karang dan ikan hias tropis</div>
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Desa tradisional di Pulau Seram">
+                                <div class="caption">Desa Adat Sawai - Permukiman tradisional dengan rumah panggung dan budaya masyarakat asli yang masih terjaga</div>
+                            </div>
+                        </div>
+                        
+                        <div class="slider-controls">
+                            <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+                            <button class="slider-btn next-btn">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        
+                        <div class="dots">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                            <span class="dot" data-slide="3"></span>
+                            <span class="dot" data-slide="4"></span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- Halaman Tentang Seram -->
+        <section id="about-page" class="page">
+            <header class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                <div class="hero-content">
+                    <h1>Tentang Pulau Seram</h1>
+                    <p>Mengenal lebih dalam keindahan dan kekayaan alam Pulau Seram</p>
+                </div>
+            </header>
+            
+            <div class="container">
+                <div class="about-content">
+                    <div class="info-box">
+                        <h3><i class="fas fa-map-marked-alt"></i> Lokasi & Geografi</h3>
+                        <p>Pulau Seram terletak di provinsi Maluku, Indonesia. Pulau ini merupakan pulau terbesar di kepulauan Maluku dengan luas sekitar 17.100 km². Secara geografis, Pulau Seram berada di sebelah utara Pulau Ambon dan sebelah timur Pulau Buru.</p>
+                        <p>Pulau ini memiliki topografi yang bervariasi, mulai dari pesisir pantai yang landai hingga pegunungan yang curam. Gunung Binaiya dengan ketinggian 3.027 meter di atas permukaan laut merupakan titik tertinggi di Pulau Seram.</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3><i class="fas fa-leaf"></i> Flora & Fauna</h3>
+                        <p>Pulau Seram memiliki keanekaragaman hayati yang sangat tinggi. Hutan hujan tropis yang lebat menutupi sebagian besar wilayah pulau ini, menjadi rumah bagi berbagai spesies endemik.</p>
+                        <p>Beberapa satwa khas Pulau Seram antara lain kuskus bermata biru, burung nuri raja, dan berbagai jenis kupu-kupu yang hanya ditemukan di pulau ini. Pulau Seram juga dikenal dengan kekayaan terumbu karangnya yang indah.</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3><i class="fas fa-users"></i> Budaya & Masyarakat</h3>
+                        <p>Penduduk Pulau Seram terdiri dari berbagai suku dengan bahasa dan tradisi yang berbeda. Masyarakat Seram dikenal ramah dan sangat menghormati adat istiadat leluhur.</p>
+                        <p>Pulau Seram diyakini sebagai asal usul (Nusa Ina) suku-suku di Maluku, sehingga memiliki nilai sejarah dan budaya yang sangat penting dalam konteks kebudayaan Maluku secara keseluruhan.</p>
+                    </div>
+                    
+                    <div class="feature-list">
+                        <h3><i class="fas fa-star"></i> Daya Tarik Wisata</h3>
+                        <ul>
+                            <li><i class="fas fa-water"></i> Pantai Ora dengan air lautnya yang jernih</li>
+                            <li><i class="fas fa-mountain"></i> Taman Nasional Manusela dengan keanekaragaman hayatinya</li>
+                            <li><i class="fas fa-ship"></i> Selat Manipa yang terkenal dengan ikan pausnya</li>
+                            <li><i class="fas fa-swimming-pool"></i> Air terjun dan sungai yang masih alami</li>
+                            <li><i class="fas fa-fish"></i> Spot snorkeling dan diving dengan terumbu karang yang indah</li>
+                            <li><i class="fas fa-hiking"></i> Trekking ke Gunung Binaiya untuk pendaki berpengalaman</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Profil -->
+        <section id="profile-page" class="page">
+            <header class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                <div class="hero-content">
+                    <h1>Profil Pembuat Website</h1>
+                    <p>Informasi tentang siswa yang membuat website ini</p>
+                </div>
+            </header>
+            
+            <div class="container">
+                <div class="profile-section">
+                    <div class="profile-header">
+                        <h1>RIFQI YULIAN SUSANTO</h1>
+                        <p>Siswa SMK Negeri 1 Sayung</p>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <div class="detail-label">NIS:</div>
+                            <div class="detail-value">2433864</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Kelas:</div>
+                            <div class="detail-value">XI PPLG 1</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Sekolah:</div>
+                            <div class="detail-value">SMK Negeri 1 Sayung</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Jurusan:</div>
+                            <div class="detail-value">PPLG (Pengembangan Perangkat Lunak dan Gim)</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Tugas:</div>
+                            <div class="detail-value">Membuat website dengan tema Pulau Seram yang menerapkan HTML, CSS, dan JavaScript</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Deskripsi Website:</div>
+                            <div class="detail-value">Website ini menampilkan informasi tentang Pulau Seram di Maluku, dilengkapi dengan image slider yang menampilkan keindahan alam pulau tersebut. Website terdiri dari 3 halaman: Beranda, Tentang Seram, dan Profil.</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Fitur JavaScript:</div>
+                            <div class="detail-value">Navigasi antar halaman tanpa reload, Image slider dengan kontrol manual dan otomatis, Responsive navigation menu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Website Pulau Seram. Dibuat oleh Rifqi Yulian Susanto - XI PPLG 1 SMK Negeri 1 Sayung.</p>
+            <p>Website ini dibuat untuk keperluan edukasi dan pembelajaran.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // DOM Elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const dots = document.querySelectorAll('.dot');
+        const slides = document.querySelectorAll('.slide');
+        const slider = document.querySelector('.slider');
+        
+        // Variabel untuk slider
+        let currentSlide = 0;
+        const slideCount = slides.length;
+        
+        // Fungsi untuk mengganti halaman
+        function switchPage(pageId) {
+            // Sembunyikan semua halaman
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Tampilkan halaman yang dipilih
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigasi aktif
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Tutup menu mobile jika terbuka
+            navMenu.classList.remove('active');
+        }
+        
+        // Event listener untuk navigasi
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                switchPage(pageId);
+                
+                // Scroll ke atas halaman
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // Event listener untuk hamburger menu
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fungsi untuk mengganti slide
+        function goToSlide(n) {
+            // Pastikan indeks slide valid
+            currentSlide = (n + slideCount) % slideCount;
+            
+            // Update slider position
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // Fungsi untuk slide berikutnya
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+        
+        // Fungsi untuk slide sebelumnya
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+        
+        // Event listener untuk tombol slider
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        // Event listener untuk dots
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                goToSlide(slideIndex);
+            });
+        });
+        
+        // Auto slide setiap 5 detik
+        let slideInterval = setInterval(nextSlide, 5000);
+        
+        // Hentikan auto slide ketika hover di slider
+        const sliderContainer = document.querySelector('.slider-container');
+        sliderContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        // Lanjutkan auto slide ketika mouse keluar dari slider
+        sliderContainer.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+        
+        // Inisialisasi halaman pertama
+        switchPage('home-page');
+        
+        // Animasi untuk halaman saat dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = 0;
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = 1;
+            }, 100);
+        });
+    </script>
+</body>
+</html>
